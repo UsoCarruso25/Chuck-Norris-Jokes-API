@@ -1,0 +1,199 @@
+:root {
+  /* === Tus estilos base === */
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #1e1e1e;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* === Identidad visual nueva === */
+  --color-accent: #6c63ff;
+  --color-accent-hover: #554ff3;
+  --color-bg-card: #2a2a2a;
+  --color-bg-soft: #242424;
+  --shadow-soft: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* === LINKS === */
+a {
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: inherit;
+}
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* === BODY === */
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column; /* Se adapta mejor en móviles */
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #1f1f1f, #181818);
+}
+
+/* === TITULOS === */
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: var(--color-accent);
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+#app {
+  max-width: 1280px;
+  width: 90%;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  background: var(--color-bg-card);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === LOGO === */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  transition: filter 300ms, transform 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em var(--color-accent));
+  transform: scale(1.07);
+}
+.logo.vanilla:hover {
+  filter: drop-shadow(0 0 2em #f7df1eaa);
+}
+
+/* === TARJETAS === */
+.card {
+  padding: 2em;
+  background: var(--color-bg-soft);
+  border-radius: 15px;
+  box-shadow: var(--shadow-soft);
+  margin: 1rem 0;
+  transition: transform 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* === BOTONES === */
+button {
+  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 0.7em 1.4em;
+  font-size: 1.05em;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: var(--color-accent);
+  cursor: pointer;
+  transition: 0.25s;
+  color: white;
+  box-shadow: var(--shadow-soft);
+}
+button:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto var(--color-accent-hover);
+}
+
+/* === NAV (Menú) === */
+nav {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+nav button {
+  min-width: 110px;
+}
+
+/* === TEXTO SECUNDARIO === */
+.read-the-docs {
+  color: #bbb;
+}
+
+/* === MODO CLARO === */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+
+    --color-bg-card: #f2f2f2;
+    --color-bg-soft: #e8e8e8;
+    --shadow-soft: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  button {
+    background-color: var(--color-accent);
+  }
+
+  #app {
+    background: var(--color-bg-card);
+  }
+}
+
+/* ================================================================== */
+/* RESPONSIVIDAD REAL */
+/* ================================================================== */
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2.2em;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  #app {
+    padding: 1.2rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.6em;
+  }
+
+  #app {
+    width: 95%;
+  }
+}
+
+/* Laptops medianos */
+@media (max-width: 1024px) {
+  #app {
+    width: 90%;
+  }
+}
